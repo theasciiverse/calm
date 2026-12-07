@@ -1721,7 +1721,7 @@ mouse_at (const ncinput * ni)
 static void
 find_pivot (double out[3])
 {
-    double f[3], r[3], u[3], tany, tanx, bound, cc, far = 0, sum[3] = { 0, 0, 0 }, wsum = 0;
+    double f[3], r[3], u[3], tany, tanx, bound, cc, depth = 0, sum[3] = { 0, 0, 0 }, wsum = 0;
     double rays[PIVOT_ROWS * PIVOT_COLS][3];
     int gx, gy, i, k, n = 0, hits = 0, inside;
     scene_basis (&cur, f, r, u);
@@ -1743,14 +1743,14 @@ find_pivot (double out[3])
             for (i = 0; i < 3; i++)
                 rd[i] /= len;
             if (inside) {
-                /* how far the surface in front is */
+                /* how depth the surface in front is */
                 double p[3], t = 0, d;
                 for (k = 0; k < 200 && t < 2 * bound; k++) {
                     for (i = 0; i < 3; i++)
                         p[i] = cur.pos[i] + rd[i] * t;
                     d = render_distance (&cur, p);
                     if (d < 1e-3 * (t > 1e-3 ? t : 1e-3)) {
-                        far += t;
+                        depth += t;
                         hits++;
                         break;
                     }
@@ -1758,11 +1758,11 @@ find_pivot (double out[3])
                 }
             }
         }
-    far = inside ? (hits ? 3 * far / hits : bound) : 0;
+    depth = inside ? (hits ? 3 * depth / hits : bound) : 0;
     for (n = 0; n < PIVOT_ROWS * PIVOT_COLS; n++) {
         double *rd = rays[n], t0, t1, dt;
         if (inside)
-            t0 = 0, t1 = far;
+            t0 = 0, t1 = depth;
         else {
             /* the chord of the bounding sphere */
             double bb = cur.pos[0] * rd[0] + cur.pos[1] * rd[1] + cur.pos[2] * rd[2];

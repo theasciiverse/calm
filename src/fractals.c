@@ -178,7 +178,7 @@ void
 fparams_make (struct fparams *fp, const struct scene *s, double camde)
 {
     /* how many levels of detail the camera is close enough to see */
-    double near = camde > 1e-7 ? -log (camde) : 16;
+    double depth = camde > 1e-7 ? -log (camde) : 16;
     memset (fp, 0, sizeof (*fp));
     fp->fractal = s->fractal;
     fp->power = s->power;
@@ -189,24 +189,24 @@ fparams_make (struct fparams *fp, const struct scene *s, double camde)
     fp->julia[3] = s->julia[3];
     switch (s->fractal) {
         case F_BULB:
-            fp->iters = clampi (9 + near * 0.8, 9, 24);
+            fp->iters = clampi (9 + depth * 0.8, 9, 24);
             break;
         case F_BOX:
-            fp->iters = clampi (13 + near * 0.6, 13, 30);
+            fp->iters = clampi (13 + depth * 0.6, 13, 30);
             break;
         case F_MENGER:
-            fp->iters = clampi (5.5 + near / log (3.0), 5, 15);
+            fp->iters = clampi (5.5 + depth / log (3.0), 5, 15);
             break;
         case F_JULIA:
-            fp->iters = clampi (11 + near * 0.8, 11, 28);
+            fp->iters = clampi (11 + depth * 0.8, 11, 28);
             break;
         case F_SIERPINSKI:
-            fp->iters = clampi (11 + near / log (fabs (s->scale) > 1.01 ? fabs (s->scale) : 1.01), 11, 40);
+            fp->iters = clampi (11 + depth / log (fabs (s->scale) > 1.01 ? fabs (s->scale) : 1.01), 11, 40);
             /* stood on a face: the corner at (1, 1, 1) turned to point up */
             rotation (fp->rot1, -acos (1 / sqrt (3.0)), -1, 0, 1);
             break;
         case F_KALEIDO:
-            fp->iters = clampi (6 + near / log (3.0), 6, 16);
+            fp->iters = clampi (6 + depth / log (3.0), 6, 16);
             rotation (fp->rot1, s->angle * M_PI / 180, 1, 0.4, 0.2);
             rotation (fp->rot2, s->angle * 0.6 * M_PI / 180, 0.1, 0.3, 1);
             break;

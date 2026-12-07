@@ -104,12 +104,12 @@ frame_make (struct frame *F, const struct job *j)
        thousand times smaller */
     F->torch = s->torch;
     if (F->torch) {
-        double near = camde > 1e-9 ? camde : 1e-9;
+        double reach = camde > 1e-9 ? camde : 1e-9;
         for (i = 0; i < 3; i++) {
-            F->lamp[i] = s->pos[i] + (-u[i] * 0.3 + r[i] * 0.35) * near;
+            F->lamp[i] = s->pos[i] + (-u[i] * 0.3 + r[i] * 0.35) * reach;
             F->beam[i] = f[i];
         }
-        F->lampr = 10 * near;
+        F->lampr = 10 * reach;
     }
     F->w = j->w;
     F->h = j->h;
