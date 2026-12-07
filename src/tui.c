@@ -945,7 +945,11 @@ set_fractal (int f)
     stop_moving ();
     tour_stop ();
     undo_point ();
-    scene_home (&cur, f);
+    {
+        int lit = cur.lantern;
+        scene_home (&cur, f);
+        cur.lantern = lit;      /* the lantern goes with you */
+    }
     curname[0] = 0;
     snprintf (title, sizeof (title), "%s", fractals[f].name);
     title_until = now () + 3;
@@ -1430,6 +1434,18 @@ static int c_menubar (const menuitem * it)
     return ncgui_barrows ();
 }
 
+static void m_lantern (const menuitem * it, dialogparam * p)
+{
+    undo_point ();
+    cur.lantern = !cur.lantern;
+    uih_message (NULL, cur.lantern ? "Lantern lit" : "Lantern out");
+}
+
+static int c_lantern (const menuitem * it)
+{
+    return cur.lantern;
+}
+
 static void m_orbit (const menuitem * it, dialogparam * p)
 {
     orbitmode = !orbitmode;
@@ -1529,6 +1545,7 @@ static const menuitem items[] = {
     {"ui", NULL, "", NULL, MENU_SEPARATOR},
     {"ui", "t", "Menu bar", "nc_menubar", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_menubar), 0, NULL, c_menubar},
     {"ui", "l", "Coordinates", "ministatus", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_hud), 0, NULL, c_hud},
+    {"ui", "f", "Lantern", "lantern", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_lantern), 0, NULL, c_lantern},
     {"ui", "o", "Orbit", "orbit", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_orbit), 0, NULL, c_orbit},
 
     {"helpmenu", "h", "Help", "help", MENU_NOPARAM, 0, F (m_help)},

@@ -13,6 +13,7 @@
  *   (lookat 0 0 0)               ; a point to look at
  *   (fov 55)
  *   (namedpalette 'ember 0)
+ *   (lantern 1)                  ; the explorer's lantern, lit
  *   (text "The Heart of the Bulb")
  *
  * The places in Places are compiled in from places/; the ones you save go
@@ -192,7 +193,9 @@ place_parse (const char *text, struct scene *s, char *name, int namesize)
             if (k >= 0)
                 s->palette = k;
             s->palshift = num (&c, 1);
-        } else if (!strcmp (c.name, "text") && c.n >= 1 && name)
+        } else if (!strcmp (c.name, "lantern"))
+            s->lantern = c.n >= 1 ? num (&c, 0) != 0 : 1;
+        else if (!strcmp (c.name, "text") && c.n >= 1 && name)
             snprintf (name, namesize, "%s", c.arg[0]);
     }
     if (look == 1) {
@@ -243,6 +246,8 @@ place_write (const char *path, const struct scene *s, const char *name)
     fprintf (f, "(look %.8g %.8g)\n", s->yaw * 180 / M_PI, s->pitch * 180 / M_PI);
     fprintf (f, "(fov %.6g)\n", s->fov);
     fprintf (f, "(namedpalette '%s %.6g)\n", palettekeys[s->palette], s->palshift);
+    if (s->lantern)
+        fputs ("(lantern 1)\n", f);
     if (name && *name) {
         fputs ("(text \"", f);
         for (q = name; *q; q++)

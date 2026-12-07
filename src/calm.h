@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <stdatomic.h>
 
-#define CALM_VERSION "0.1.3"
+#define CALM_VERSION "0.1.4"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -64,6 +64,7 @@ struct scene
     double angle;               /* Kaleidoscope: its twist, degrees */
     int palette;                /* a named palette */
     double palshift;            /* where on it the colouring starts */
+    int lantern;                /* the explorer's lantern is lit */
 };
 
 void scene_home (struct scene *s, int fractal);

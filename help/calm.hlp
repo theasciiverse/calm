@@ -48,6 +48,13 @@ part of it in front of you. View,
 Orbit (<tt>o</tt>) makes every left drag orbit, for terminals that keep
 Ctrl with the mouse for themselves.
 <p>
+<emph>Light your lantern</emph> with <tt>f</tt> (View, Lantern) when you go
+deep. The sun reaches only so far into the caverns of the Mandelbulb and
+the halls of the Mandelbox; your lantern throws a warm light round you,
+reaching a few times as far as the nearest wall, so it lights a great hall
+and a crack a thousand times smaller just the same. A place you save
+remembers it.
+<p>
 <emph>Move</emph> with the mouse wheel or the up and down arrow keys:
 each notch or press is a push, and you glide on and slow down by
 yourself. <tt>Page Up</tt> and <tt>Page Down</tt> rise and sink, Shift with
@@ -260,6 +267,8 @@ and off, and sets how fine the detail is.
 <dd>orbit round the middle of what you see
 <dt>o
 <dd>orbit mode: every left drag orbits
+<dt>f
+<dd>light or put out your lantern
 <dt>Right mouse button, dragged
 <dd>slide sideways and up and down
 <dt>Mouse wheel, Up, Down

@@ -49,6 +49,8 @@ struct frame
     float vivid[3];             /* its most colourful, for the glow */
     float key[3], fill[3];      /* the lights' directions */
     float keyc[3], fillc[3], skyc[3];
+    int lantern;                /* the explorer's lantern */
+    float lamp[3], lampr;       /* where it is held, and how far it reaches */
     float halo;                 /* how wide the glow is */
     int w, h;
     struct quality q;
@@ -95,6 +97,16 @@ frame_make (struct frame *F, const struct job *j)
     F->tanx = F->tany * j->w * j->aspect / j->h;
     F->pix = 2 * F->tany / j->h;
     F->bound = scene_bound (s);
+    /* the lantern is held a little above and to the right of the eye, and
+       reaches a few times as far as the nearest surface: in a hall or in a
+       crack a thousand times smaller, it lights what is round you */
+    F->lantern = s->lantern;
+    if (F->lantern) {
+        double near = camde > 1e-9 ? camde : 1e-9;
+        for (i = 0; i < 3; i++)
+            F->lamp[i] = s->pos[i] + (u[i] * 0.35 + r[i] * 0.25) * near;
+        F->lampr = 3.5 * near;
+    }
     F->w = j->w;
     F->h = j->h;
     F->q = j->q;
@@ -328,6 +340,31 @@ shade_pixel (const struct frame *F, float sx, float sy, float *out)
         fog = 1 - expf (-t / (F->bound * 2.2f));
         if (!F->q.fog)
             fog = 0;
+        /* the lantern: warm light from the explorer's hand, falling off
+           with distance, and a soft gleam */
+        float lamp[3] = { 0, 0, 0 };
+        if (F->lantern) {
+            static const float lampc[3] = { 1.0f, 0.70f, 0.40f };
+            float l[3], dl = 0, ll, att, hl[3], gl;
+            for (i = 0; i < 3; i++) {
+                l[i] = F->lamp[i] - p[i];
+                dl += l[i] * l[i];
+            }
+            dl = sqrtf (dl);
+            for (i = 0; i < 3; i++)
+                l[i] /= dl > 1e-12f ? dl : 1e-12f;
+            ll = n[0] * l[0] + n[1] * l[1] + n[2] * l[2];
+            ll = ll > 0 ? ll : 0;
+            att = dl / F->lampr;
+            att = 1 / (1 + att * att);
+            for (i = 0; i < 3; i++)
+                hl[i] = l[i] - rd[i];
+            norm3 (hl);
+            gl = n[0] * hl[0] + n[1] * hl[1] + n[2] * hl[2];
+            gl = gl > 0 ? powf (gl, 30) : 0;
+            for (i = 0; i < 3; i++)
+                lamp[i] = (albedo[i] * ll * (0.35f + 0.65f * ao) * 1.7f + gl * 0.3f) * lampc[i] * att;
+        }
         {
             float bg[3], cave = (float) steps / F->q.steps;
             background (F, rd, sy, bg);
@@ -337,6 +374,8 @@ shade_pixel (const struct frame *F, float sx, float sy, float *out)
                 /* the glow in the crevices, where rays took many steps */
                 if (F->q.glow)
                     col += F->bright[i] * cave * cave * 0.25f;
+                if (F->lantern)
+                    col += lamp[i];
                 out[i] = col * (1 - fog * 0.8f) + bg[i] * fog * 0.8f;
             }
         }
