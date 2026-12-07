@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <stdatomic.h>
 
-#define CALM_VERSION "0.1.0"
+#define CALM_VERSION "0.1.1"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846

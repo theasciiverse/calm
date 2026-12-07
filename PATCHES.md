@@ -43,8 +43,10 @@ From the Asciiverse XaoS, branch `asciiverse`, as of v3.7-av.13:
   `(text "...")`.
 - `asciiverse/build.sh`, `asciiverse/stage.sh`, `asciiverse/nfpm.yaml`,
   `.github/workflows/release.yml` and `asciiverse/ci/windows-smoke.sh`:
-  XaoS's recipe. Notcurses 3.0.18 (`9a508f4`) with the same two patches
-  (`asciiverse/patches/`: Ghostty's bottom row, tmux replies), ncurses
+  XaoS's recipe. Notcurses 3.0.18 (`9a508f4`) with the same three patches
+  (`asciiverse/patches/`: Ghostty's bottom row, tmux replies, and the
+  mouse outside the window, whose negative pixel positions fell apart into
+  key presses; XaoS's PATCHES.md tells each), ncurses
   6.5, libunistring 1.3 and zlib 1.3.2, static musl on Linux, both
   architectures on macOS, MSYS2 on Windows.
 
