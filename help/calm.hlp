@@ -40,6 +40,13 @@ and <tt>q</tt> to leave.
 the left and right arrow keys; <tt>Home</tt> and <tt>End</tt> tilt your
 head up and down.
 <p>
+<emph>Turn the fractal in your hands</emph> by dragging with the left
+button while you hold <tt>Ctrl</tt>: you orbit round whatever is straight
+ahead, at the same distance, as if you held it up to the light and turned
+it. Where nothing is ahead, you orbit the middle of the fractal. View,
+Orbit (<tt>o</tt>) makes every left drag orbit, for terminals that keep
+Ctrl with the mouse for themselves.
+<p>
 <emph>Move</emph> with the mouse wheel or the up and down arrow keys:
 each notch or press is a push, and you glide on and slow down by
 yourself. <tt>Page Up</tt> and <tt>Page Down</tt> rise and sink, Shift with
@@ -248,6 +255,10 @@ and off, and sets how fine the detail is.
 <dl>
 <dt>Left mouse button, dragged
 <dd>look round
+<dt>Ctrl with the left mouse button, dragged
+<dd>orbit round what is straight ahead
+<dt>o
+<dd>orbit mode: every left drag orbits
 <dt>Right mouse button, dragged
 <dd>slide sideways and up and down
 <dt>Mouse wheel, Up, Down

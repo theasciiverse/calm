@@ -83,6 +83,9 @@ static double target;           /* where [ and ] morph to */
 static int morphing;
 static int buttons;             /* mouse buttons held, that are ours */
 static int dragx, dragy;        /* the pointer at the last drag, picture pixels */
+static int orbitmode;           /* View, Orbit (o): the left button orbits */
+static int orbiting;            /* this drag orbits round pivot */
+static double pivot[3];
 static int mousex, mousey;
 static int resting = 1;         /* nothing moved since the last undo point */
 
@@ -1427,6 +1430,17 @@ static int c_menubar (const menuitem * it)
     return ncgui_barrows ();
 }
 
+static void m_orbit (const menuitem * it, dialogparam * p)
+{
+    orbitmode = !orbitmode;
+    uih_message (NULL, orbitmode ? "Orbit: dragging turns round what you look at" : "Orbit off: dragging looks round");
+}
+
+static int c_orbit (const menuitem * it)
+{
+    return orbitmode;
+}
+
 static void m_hud (const menuitem * it, dialogparam * p)
 {
     hud = !hud;
@@ -1515,6 +1529,7 @@ static const menuitem items[] = {
     {"ui", NULL, "", NULL, MENU_SEPARATOR},
     {"ui", "t", "Menu bar", "nc_menubar", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_menubar), 0, NULL, c_menubar},
     {"ui", "l", "Coordinates", "ministatus", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_hud), 0, NULL, c_hud},
+    {"ui", "o", "Orbit", "orbit", MENU_NOPARAM, MENUFLAG_CHECKBOX, F (m_orbit), 0, NULL, c_orbit},
 
     {"helpmenu", "h", "Help", "help", MENU_NOPARAM, 0, F (m_help)},
     {"helpmenu", NULL, "", NULL, MENU_SEPARATOR},
@@ -1675,6 +1690,66 @@ mouse_at (const ncinput * ni)
     }
 }
 
+/* what the camera looks at: the surface straight ahead, or the middle of
+   the fractal when there is none in reach */
+static void
+find_pivot (double out[3])
+{
+    double f[3], r[3], u[3], p[3], t = 0, far, d;
+    int i, k;
+    scene_basis (&cur, f, r, u);
+    far = 4 * scene_bound (&cur) + sqrt (cur.pos[0] * cur.pos[0] + cur.pos[1] * cur.pos[1] + cur.pos[2] * cur.pos[2]);
+    out[0] = out[1] = out[2] = 0;
+    for (k = 0; k < 400 && t < far; k++) {
+        for (i = 0; i < 3; i++)
+            p[i] = cur.pos[i] + f[i] * t;
+        d = render_distance (&cur, p);
+        if (d < 1e-4 * (t > 1e-3 ? t : 1e-3)) {
+            if (t > 0)
+                for (i = 0; i < 3; i++)
+                    out[i] = p[i];
+            return;
+        }
+        t += d;
+    }
+}
+
+/* orbit the camera round pivot: across the picture turns it round, up and
+   down tips it over, at the same distance, still looking the same way at
+   the pivot */
+static void
+orbit (int dx, int dy)
+{
+    double v[3], rad, az, el, k = 3.0 / imgh, daz, del, nel;
+    int i;
+    for (i = 0; i < 3; i++)
+        v[i] = cur.pos[i] - pivot[i];
+    rad = sqrt (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    if (rad < 1e-12)
+        return;
+    az = atan2 (v[0], v[2]);
+    el = asin (v[1] / rad);
+    /* the picture follows the pointer, as if the fractal were held */
+    daz = -dx * k * aspect;
+    nel = el + dy * k;
+    if (nel > 1.5)
+        nel = 1.5;
+    if (nel < -1.5)
+        nel = -1.5;
+    del = nel - el;
+    az += daz;
+    el = nel;
+    cur.pos[0] = pivot[0] + rad * cos (el) * sin (az);
+    cur.pos[1] = pivot[1] + rad * sin (el);
+    cur.pos[2] = pivot[2] + rad * cos (el) * cos (az);
+    cur.yaw += daz;
+    cur.pitch -= del;
+    if (cur.pitch > 1.55)
+        cur.pitch = 1.55;
+    if (cur.pitch < -1.55)
+        cur.pitch = -1.55;
+}
+
 static void
 mouse_event (uint32_t id, const ncinput * ni)
 {
@@ -1707,10 +1782,17 @@ mouse_event (uint32_t id, const ncinput * ni)
                 tphase = T_OFF, fade = 1;
             buttons |= b;
             dragx = mousex, dragy = mousey;
+            /* Ctrl with the left button, or the left button in orbit
+               mode, orbits round what is straight ahead */
+            orbiting = b == 1 && (orbitmode || (ni->modifiers & NCKEY_MOD_CTRL));
+            if (orbiting)
+                find_pivot (pivot);
             motion_begins ();
             break;
         case NCG_RELEASE:
             buttons &= ~b;
+            if (b == 1)
+                orbiting = 0;
             break;
         case NCG_DRAG:
             {
@@ -1719,7 +1801,9 @@ mouse_event (uint32_t id, const ncinput * ni)
                 double px = 2 * tan (cur.fov * M_PI / 360) / imgh;
                 int dx = mousex - dragx, dy = mousey - dragy;
                 dragx = mousex, dragy = mousey;
-                if (buttons & 1) {
+                if ((buttons & 1) && orbiting)
+                    orbit (dx, dy);
+                else if (buttons & 1) {
                     cur.yaw -= dx * px * aspect;
                     cur.pitch -= dy * px;
                     if (cur.pitch > 1.55)

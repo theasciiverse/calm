@@ -55,6 +55,9 @@ Keys follow XaoS where both have the action: the menu bar (`Esc`, `F10`,
 renderer, `g` palette, `[` and `]` for the parameter (XaoS's power keys),
 `1` to `6` for the fractals, `q` quit. Because `w` and `s` are XaoS's
 tour and save, game-style flying is on Shift with W, A, S and D.
+Orbiting, which XaoS has no need of, is Ctrl with a left drag, or `o`
+(View, Orbit) for every left drag: XaoS's `o` is Rotation, the nearest
+thing it has.
 
 ## The renderer
 
