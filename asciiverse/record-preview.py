@@ -5,7 +5,7 @@ from one place to the next in a different fractal: the Mandelbulb, the
 Mandelbox, the Menger sponge, a quaternion Julia set and the Sierpinski
 tetrahedron. Each flight is cut at its length and the five are joined;
 Calm redraws the whole screen every frame, so the result is re-encoded at
-12 fps (asciiverse/cast-cap-fps.py), which keeps it near 26 MB. About 25 s.
+15 fps (asciiverse/cast-cap-fps.py), which keeps it under the 25 MiB a site file may be. About 25 s.
 
   asciiverse/record-preview.py ./calm asciiverse/calm.cast   (from the repo root)
 """
@@ -38,7 +38,7 @@ with open(joined, "w") as f:
     f.write(head + "\n")
     for e in events:
         f.write(json.dumps(e) + "\n")
-subprocess.run([sys.executable, os.path.join(here, "cast-cap-fps.py"), joined, out, "12"], check=True)
+subprocess.run([sys.executable, os.path.join(here, "cast-cap-fps.py"), joined, out, "15"], check=True)
 for n in os.listdir(tmp):
     os.remove(os.path.join(tmp, n))
 os.rmdir(tmp)

@@ -5,7 +5,9 @@ written frame. Keeps the header. Usage: cast-cap-fps.py in.cast out.cast [fps]
 
 From demos/tarts, plus REP (CSI n b, repeat the last character), which pyte
 lacks and ncurses uses for xterm-256color: XaoS's runs of one character
-come out as REP, so without it rows had gaps."""
+come out as REP, so without it rows had gaps. Calm's copy jumps the cursor
+only where the next changed cell does not follow on, and sets only the
+colours that change: the same frames in about a quarter fewer bytes."""
 import json, sys
 import pyte
 
@@ -59,22 +61,34 @@ def key(ch):
     return (ch.data, ch.fg, ch.bg, ch.bold, ch.italics, ch.underscore, ch.reverse)
 
 shown = {}  # (x, y) -> key
+cursor = [None, None]  # where the terminal's cursor is after the last frame
+pen = [None, None, None]  # attributes, foreground, background last set
 def frame():
-    out, last = [], None
+    out = []
     for y in range(rows):
         line = scr.buffer[y]
-        x = 0
-        while x < cols:
+        for x in range(cols):
             ch = line[x]
             k = key(ch)
-            if shown.get((x, y)) != k:
-                shown[(x, y)] = k
-                s = sgr(ch)
+            if shown.get((x, y)) == k:
+                continue
+            shown[(x, y)] = k
+            # the cursor is already there after the cell before: no jump
+            if cursor != [x, y]:
                 out.append(f"\x1b[{y + 1};{x + 1}H")
-                if s != last:
-                    out.append(s); last = s
-                out.append(ch.data or " ")
-            x += 1
+            attrs = (ch.bold, ch.italics, ch.underscore, ch.reverse)
+            fg, bg = colour(ch.fg, True), colour(ch.bg, False)
+            if attrs != pen[0]:
+                out.append(sgr(ch))
+                pen[:] = [attrs, fg, bg]
+            else:
+                # the same attributes: only the colours that changed
+                p = [c for c, i in ((fg, 1), (bg, 2)) if pen[i] != c]
+                if p:
+                    out.append("\x1b[" + ";".join(p) + "m")
+                    pen[1], pen[2] = fg, bg
+            out.append(ch.data or " ")
+            cursor[:] = [x + 1, y] if x + 1 < cols else [None, None]
     return "".join(out)
 
 out = [json.dumps(head)]
