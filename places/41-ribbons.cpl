@@ -1,0 +1,13 @@
+; Magma Ribbons
+;
+; A quaternion Julia set drawn out into ribbons and arches, as if
+; poured hot and frozen as it fell.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'julia)
+(julia -0.08 0.0 -0.83 -0.035)
+(camera 1.6 0.9 1.6)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'magma 0)
+(text "Magma Ribbons")

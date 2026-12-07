@@ -1,0 +1,293 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%main
+<head>Calm</head>
+<center>
+Fractals you can fly into, in your terminal.
+</center>
+
+XaoS, Calm's older sister, dives into fractals on a flat plane: chaos in
+two dimensions. Calm takes the same idea into space. Its fractals are
+solid things with caves and towers and coastlines, lit by a low warm
+sun, and you fly among them: drag to look round, turn the wheel to glide
+forward, and keep going. However close you come, there is more.
+<p>
+<dl>
+<dt><a fly>Flying</a>
+<dd>Looking round, moving, slowing down near the surface, and undo.
+<p>
+<dt><a fractals>The fractals</a>
+<dd>The Mandelbulb, the Mandelbox, the Menger sponge, the quaternion
+Julia set and two kaleidoscopes, and where each of them came from.
+<p>
+<dt><a places>Places and the tour</a>
+<dd>Twenty-one spots worth the trip, a tour that glides through them,
+and places of your own.
+<p>
+<dt><a look>How the pictures are made</a>
+<dd>Ray marching, light and shadow, palettes and renderers.
+<p>
+<dt><a keys>Keys</a>
+<dd>Everything on one page.
+</dl>
+<p>
+Press <tt>Esc</tt> or <tt>F10</tt> for the menu bar, <tt>t</tt> to hide it,
+and <tt>q</tt> to leave.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%fly
+<head>Flying</head>
+<emph>Look round</emph> by dragging with the left mouse button, or turn with
+the left and right arrow keys; <tt>Home</tt> and <tt>End</tt> tilt your
+head up and down.
+<p>
+<emph>Move</emph> with the mouse wheel or the up and down arrow keys:
+each notch or press is a push, and you glide on and slow down by
+yourself. <tt>Page Up</tt> and <tt>Page Down</tt> rise and sink, Shift with
+the left and right arrows slides sideways, and so does dragging with the
+right mouse button. <tt>W</tt>, <tt>A</tt>, <tt>S</tt> and <tt>D</tt> with
+Shift fly as in a game. <tt>Space</tt> stops everything.
+<p>
+<emph>Speed follows the distance to the surface.</emph> Far out you cross
+the whole fractal in a moment; close in you slow to a crawl, and you never
+quite touch it, so you can follow a tunnel of the Menger sponge down
+through level after level, or settle onto a bulb of the Mandelbulb and
+find it covered in smaller bulbs. Calculation, Flying speed makes it all
+faster or slower.
+<p>
+<emph>Undo</emph> with <tt>u</tt> takes you back to where you were before
+each flight, each fractal or palette change, each place.
+<p>
+While you move, Calm draws a quick, rough picture as often as it can.
+Stop, and it draws again, finer each time: full resolution, then shadows
+and the soft darkening of corners, then more samples within every pixel
+until the edges are smooth. Wait a moment at anything you like.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%fractals
+<head>The fractals</head>
+Each fractal is in the Fractal menu, or on the keys <tt>1</tt> to <tt>6</tt>.
+<tt>]</tt> and <tt>[</tt> morph it, slowly, while you watch, as XaoS's
+same keys raise and lower its power: the Mandelbulb's power, the
+Mandelbox's and the tetrahedron's scale, the Julia set's constant, the
+kaleidoscope's twist. Fractal, Parameters types in a value.
+<p>
+<dl>
+<dt><a mandelbulb>Mandelbulb</a>
+<dd>The Mandelbrot set's formula, taken into three dimensions.
+<dt><a mandelbox>Mandelbox</a>
+<dd>A box folded in on itself, again and again.
+<dt><a menger>Menger sponge</a>
+<dd>A cube with tunnels through tunnels through tunnels.
+<dt><a julia>Quaternion Julia</a>
+<dd>A Julia set of four-dimensional numbers, seen in a 3D slice.
+<dt><a sierpinski>Sierpinski tetrahedron</a>
+<dd>A pyramid made of four pyramids made of four pyramids.
+<dt><a kaleidoscope>Kaleidoscope</a>
+<dd>A kaleidoscopic IFS: mirrors folding space into crystals.
+</dl>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%mandelbulb
+<head>The Mandelbulb</head>
+For years people looked for a true three-dimensional Mandelbrot
+set. The Mandelbrot set squares a complex number and adds a constant;
+squaring doubles a number's angle and squares its length, and there is no
+honest way to do that with three coordinates. In 2009 Daniel White and
+Paul Nylander did it with spherical coordinates instead: raise the length
+to a power, multiply both angles by it, add the starting point, repeat.
+<p>
+At power two the result is a lumpy disappointment. At power eight it is
+the Mandelbulb: a planet of bulbs, each crowned with smaller ones, with
+canyons, whorls and coral reefs on its flanks and an eightfold flower at
+each pole. Morph the power with <tt>]</tt> and <tt>[</tt> and watch the
+bulbs multiply or melt.
+<p>
+Visit <a 10-heart.cpl>The Heart of the Bulb</a>, <a 11-pole.cpl>The
+North Pole</a>, <a 12-reef.cpl>The Bulb Reef</a> or <a 13-cubic.cpl>The
+Cubic Bulb</a>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%mandelbox
+<head>The Mandelbox</head>
+Found by Tom Lowe in 2010. Take a point and fold it: wherever it sticks
+out of a box, reflect it back in. Then fold it in a ball: inside a small
+sphere, push it out; inside a larger one, turn it inside out. Scale it,
+add the starting point, and do it all again.
+<p>
+What comes out depends on the scale. At minus one and a half it is a
+cube whose faces are carved with patterns like coral and lace; at two it
+is a cube that holds whole cities inside it, and from inside, halls of
+round windows that go on for ever.
+<p>
+Visit <a 20-box.cpl>The Box</a>, <a 21-overgrown.cpl>The Overgrown
+Box</a>, <a 22-lanterns.cpl>The Hall of Lanterns</a> or <a 23-city.cpl>Box
+City</a>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%menger
+<head>The Menger sponge</head>
+Described by Karl Menger in 1926, when he was working out what the
+dimension of a shape should mean. Cut a cube into twenty-seven smaller
+cubes, take away the one in the middle and the six in the middles of the
+faces, and do the same to each of the twenty that are left, for ever.
+<p>
+Its volume shrinks to nothing and its surface grows without end. Menger
+showed that every curve there is can be found somewhere inside it. In
+Calm it is a building with no end of corridors: fly into a window and
+there are windows in its walls, and windows in theirs.
+<p>
+Visit <a 30-sponge.cpl>The Sponge</a>, <a 31-tunnel.cpl>The Long
+Tunnel</a> or <a 32-crossroads.cpl>The Crossroads</a>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%julia
+<head>The quaternion Julia set</head>
+Quaternions are numbers with four parts, one real and three imaginary,
+found by William Rowan Hamilton in 1843. They can be squared, so the
+Julia set's formula, z squared plus c, works for them too, and its set
+is a shape in four dimensions. Calm shows the slice of it where the
+fourth part is zero.
+<p>
+Alan Norton drew the first ones in 1982. In 1989 John Hart, Daniel
+Sandin and Louis Kauffman ray traced them with a distance estimate, the
+way of finding the surface that Calm uses for every fractal here. Change
+c with <tt>]</tt> and <tt>[</tt> and the shape flows like hot glass.
+<p>
+Visit <a 40-wave.cpl>The Julia Wave</a>, <a 41-ribbons.cpl>Magma
+Ribbons</a>, <a 42-basilica.cpl>The Basilica</a> or <a 43-rabbit.cpl>Douady's
+Rabbit, Inflated</a>, which XaoS's tour visits flat.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%sierpinski
+<head>The Sierpinski tetrahedron</head>
+Waclaw Sierpinski's triangle of 1915, made solid: a tetrahedron is four
+tetrahedra half its size, corner to corner, with an empty octahedron
+between them, and each of those is four more. Seen from below, its base
+is the Sierpinski triangle itself.
+<p>
+Calm draws it the way Knighty taught: as a <a kaleidoscope>kaleidoscopic
+IFS</a>, folding space onto one corner of the tetrahedron and blowing it
+up, over and over. <tt>]</tt> and <tt>[</tt> change how much bigger each
+step is than the next; at two it is Sierpinski's.
+<p>
+Visit <a 50-pyramid.cpl>The Pyramid</a>, <a 51-chamber.cpl>Inside the
+Pyramid</a> or <a 52-below.cpl>From Below</a>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%kaleidoscope
+<head>The kaleidoscope</head>
+In May 2010 Knighty, on the Fractal Forums, showed a new kind of fractal:
+the kaleidoscopic IFS. Like a kaleidoscope, it folds space across mirror
+planes, here the planes of a cube's symmetry, then scales it up and
+moves it, again and again. Without a twist it is the Menger sponge.
+<p>
+Calm's turns space a little before and after each fold. A few degrees
+of twist and the sponge frosts over into crystal; more, and it rounds
+into coral. <tt>]</tt> and <tt>[</tt> turn the twist.
+<p>
+Visit <a 60-frost.cpl>Frost Crystal</a>, <a 61-coral.cpl>Coral Moon</a>
+or <a 62-labyrinth.cpl>The Labyrinth</a>.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%places
+<head>Places and the tour</head>
+The Places menu holds twenty-one spots, each with its own palette. Choose
+one and Calm flies you there: it glides round the fractal when the way is
+clear, and fades across when it is not, or when the place is in another
+fractal.
+<p>
+<emph>The tour</emph>, <tt>w</tt>, visits them all in turn, a few seconds
+at each, and goes round again until you press a key. Then it stops where
+it is, for you to explore from there.
+<p>
+<emph>Save a place</emph> with <tt>s</tt>: give it a name and it joins
+Places, Your places. Your places are small text files in
+<tt>~/.local/share/calm/places</tt> (on Windows, <tt>%APPDATA%\calm\places</tt>),
+in the manner of XaoS's position files:
+<p>
+<tt>(fractal 'mandelbulb)</tt><br>
+<tt>(power 8)</tt><br>
+<tt>(camera 1.55 0.85 1.75)</tt><br>
+<tt>(lookat 0 0 0)</tt><br>
+<tt>(namedpalette 'ember 0)</tt><br>
+<tt>(text "The Heart of the Bulb")</tt>
+<p>
+File, Open place opens one from anywhere, and <tt>calm -place FILE</tt>
+starts there. <tt>calm -render FILE</tt> draws it to a PNG without a
+terminal; File, Save image does the same for wherever you are.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%look
+<head>How the pictures are made</head>
+There are no triangles anywhere in Calm. For each fractal there is a
+formula that, from any point in space, says how far the surface is at
+least. A ray from your eye steps forward by that much, again and again,
+until it is close enough to call it a hit: <emph>ray marching</emph>, or
+sphere tracing, as John Hart named it.
+<p>
+At the hit, a warm key light from over your left shoulder and a cool fill
+light from the right shade the surface; a second ray towards the key light
+finds soft shadows; a few short steps outward find how hidden a crevice is,
+and darken it. Far surfaces sink into the haze, and rays that passed close
+to the fractal without touching it leave a glow around it.
+<p>
+<emph>Colour</emph> comes from the orbit: how close the formula's numbers
+came to the middle on their way out, through the same nine named palettes
+as XaoS. <tt>g</tt> steps through them, <tt>+</tt> and <tt>-</tt> shift
+the colours along.
+<p>
+<emph>Renderers</emph> (View, Renderer, or <tt>n</tt>) are XaoS's: real
+pixels where the terminal has Kitty or Sixel graphics, otherwise blocks of
+eight, six, four or two to a cell, braille dots or plain characters. The
+Calculation menu turns shadows, occlusion, glow, fog and anti-aliasing on
+and off, and sets how fine the detail is.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%keys
+<head>Keys</head>
+<dl>
+<dt>Left mouse button, dragged
+<dd>look round
+<dt>Right mouse button, dragged
+<dd>slide sideways and up and down
+<dt>Mouse wheel, Up, Down
+<dd>fly forward and back
+<dt>Left, Right
+<dd>turn; with Shift, slide sideways
+<dt>Page Up, Page Down
+<dd>rise, sink
+<dt>Home, End
+<dd>look up, look down
+<dt>Shift W, A, S, D
+<dd>fly forward, left, back, right
+<dt>Space
+<dd>stop
+<dt>u
+<dd>undo
+<dt>1 to 6
+<dd>the fractals
+<dt>] and [
+<dd>morph forward and back
+<dt>g
+<dd>next named palette
+<dt>+ and -
+<dd>shift the palette
+<dt>w
+<dd>the tour
+<dt>s
+<dd>save a place
+<dt>r
+<dd>draw again
+<dt>n
+<dd>next renderer
+<dt>l
+<dd>coordinates, at the top left
+<dt>t
+<dd>the menu bar
+<dt>h
+<dd>help
+<dt>Esc, F10
+<dd>the menus
+<dt>q
+<dd>quit
+</dl>

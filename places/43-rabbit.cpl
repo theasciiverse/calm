@@ -1,0 +1,14 @@
+; Douady's Rabbit, Inflated
+;
+; XaoS's old friend Douady's rabbit, c = -0.123 + 0.745i, as a
+; quaternion Julia set: the rabbit's ears turned into great curling
+; horns of gold.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'julia)
+(julia -0.123 0.745 0 0)
+(camera 0.4 1.0 2.2)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'gold 0)
+(text "Douady's Rabbit, Inflated")

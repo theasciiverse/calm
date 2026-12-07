@@ -1,0 +1,13 @@
+; The Hall of Lanterns
+;
+; Inside the Mandelbox of scale two, where the walls are pierced by
+; rows of round windows that curve away into the distance.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'mandelbox)
+(scale 2)
+(camera 0.1 0.2 4.6)
+(lookat 0 0 0)
+(fov 70)
+(namedpalette 'sunset 0)
+(text "The Hall of Lanterns")

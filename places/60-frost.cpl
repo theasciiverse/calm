@@ -1,0 +1,13 @@
+; Frost Crystal
+;
+; A kaleidoscopic IFS of the Menger kind with a little twist: a block
+; of ice that has grown crystals inside its crystals.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'kaleidoscope)
+(twist 18)
+(camera 0 1.6 3.6)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'ice 0)
+(text "Frost Crystal")

@@ -1,0 +1,185 @@
+# Builds Calm, the real-time 3D fractal explorer, for the Asciiverse
+# catalog and as system packages.
+#
+# For av: one archive per target, named calm-<target>.tar.gz (Linux,
+# macOS) or .zip (Windows), plus a SHA256SUMS file, attached to a GitHub
+# release (hub/catalog/SCHEMA.md, release.source = "github"). Each
+# archive holds calm (calm.exe on Windows) at the top, the licences,
+# README.md and PATCHES.md; the places and the help are compiled in.
+# For everyone else: .deb, .rpm and Arch packages from the same Linux build,
+# made by nfpm (asciiverse/nfpm.yaml).
+#
+# Tags look like v0.1.0, or v0.1.0-av.2 for a second packaging of the
+# same version. zlib, ncurses, libunistring and notcurses are built from
+# source and linked statically (asciiverse/build.sh): Linux is static
+# musl, built in Alpine; macOS builds both architectures on one runner.
+# Windows builds in MSYS2 (UCRT64 on x86_64, CLANGARM64 on Arm), on
+# MSYS2's static libraries and our notcurses, and is tested there by
+# asciiverse/ci/windows-smoke.sh: only Windows' own DLLs, -help, headless
+# renders of every built-in place.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "existing tag to build and release"
+        required: true
+
+env:
+  ID: calm
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, arch: amd64 }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Build
+        run: |
+          docker run --rm -v "$PWD":/src -w /src alpine:3.22 sh asciiverse/build.sh
+          sudo chown -R "$(id -u):$(id -g)" .
+          file calm
+
+      - name: Package for av
+        run: |
+          sh asciiverse/stage.sh
+          mkdir -p dist
+          tar -czf "dist/$ID-${{ matrix.target }}.tar.gz" -C stage .
+
+      - name: System packages
+        run: |
+          v="${TAG#v}"; VERSION="${v%%-av.*}"; RELEASE=1
+          case "$v" in *-av.*) RELEASE="${v##*-av.}" ;; esac
+          export VERSION RELEASE ARCH="${{ matrix.arch }}"
+          for p in deb rpm archlinux; do
+            docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/src -w /src \
+              -e VERSION -e RELEASE -e ARCH goreleaser/nfpm:v2.43.0 \
+              package --config asciiverse/nfpm.yaml --packager "$p" --target dist/
+          done
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-apple-darwin, arch: x86_64 }
+          - { target: aarch64-apple-darwin, arch: arm64 }
+    runs-on: macos-15
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Build
+        run: |
+          CC_ARCH=${{ matrix.arch }} sh asciiverse/build.sh
+          file calm
+          otool -L calm
+
+      - name: Package
+        run: |
+          sh asciiverse/stage.sh
+          mkdir -p dist
+          tar -czf "dist/$ID-${{ matrix.target }}.tar.gz" -C stage .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, msystem: UCRT64, pkg: mingw-w64-ucrt-x86_64 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm, msystem: CLANGARM64, pkg: mingw-w64-clang-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      # the files as they are in git: the notcurses patches want LF
+      - run: git config --global core.autocrlf false
+        shell: pwsh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          # its cache step wants paccache, which windows-11-arm lacks
+          cache: false
+          install: >-
+            git zip unzip file
+            ${{ matrix.pkg }}-cc ${{ matrix.pkg }}-zlib
+            ${{ matrix.pkg }}-ncurses ${{ matrix.pkg }}-libunistring
+            ${{ matrix.pkg }}-libiconv
+
+      - name: Build
+        run: |
+          sh asciiverse/build.sh
+          file calm.exe
+
+      - name: Package
+        run: |
+          sh asciiverse/stage.sh
+          mkdir -p dist
+          (cd stage && zip -qr "../dist/$ID-${{ matrix.target }}.zip" .)
+          unzip -l "dist/$ID-${{ matrix.target }}.zip" | tail -1
+
+      - name: Smoke tests
+        run: sh asciiverse/ci/windows-smoke.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+
+  release:
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Calm $TAG" \
+                 --notes "Calm ${TAG%%-av.*}, a real-time 3D fractal explorer for the terminal and the sister of XaoS, built for the Asciiverse catalog for Linux, macOS and Windows, with .deb, .rpm and Arch packages. See README.md and PATCHES.md."
+          gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber

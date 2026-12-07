@@ -1,0 +1,44 @@
+# System packages (.deb, .rpm, Arch) for Calm, built by nfpm from the same
+# static Linux build as the av archive. The release workflow sets VERSION,
+# RELEASE (our packaging release) and ARCH (amd64 or arm64).
+#
+# One binary, /usr/bin/calm: the places and the help are compiled in.
+# No .desktop file on purpose: av is the one place titles are started from,
+# so Asciiverse packages never add menu entries.
+name: calm
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: ${RELEASE}
+section: graphics
+priority: optional
+maintainer: Asciiverse <packages@asciiverse.sh>
+vendor: Asciiverse
+homepage: https://github.com/theasciiverse/calm
+license: GPL-3.0-or-later AND Apache-2.0
+description: |
+  Fly through 3D fractals in the terminal, in full colour.
+  Drift through the Mandelbulb, the Mandelbox, the Menger sponge,
+  quaternion Julia sets, the Sierpinski tetrahedron and a kaleidoscopic
+  sponge, lit and shadowed, in Kitty or Sixel pixels or in text cells;
+  with a guided tour, places to save and share, and a built-in help.
+  The sister of XaoS, with its menus and palettes.
+contents:
+  - src: stage/calm
+    dst: /usr/bin/calm
+    file_info: { mode: 0755 }
+  - src: COPYING
+    dst: /usr/share/doc/calm/copyright
+    file_info: { mode: 0644 }
+  - src: stage/COPYING.notcurses
+    dst: /usr/share/doc/calm/COPYING.notcurses
+    file_info: { mode: 0644 }
+  - src: stage/COPYING.ncurses
+    dst: /usr/share/doc/calm/COPYING.ncurses
+    file_info: { mode: 0644 }
+  - src: README.md
+    dst: /usr/share/doc/calm/README.md
+    file_info: { mode: 0644 }
+  - src: PATCHES.md
+    dst: /usr/share/doc/calm/PATCHES.md
+    file_info: { mode: 0644 }

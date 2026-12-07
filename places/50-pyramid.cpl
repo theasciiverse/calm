@@ -1,0 +1,13 @@
+; The Pyramid
+;
+; Sierpinski's tetrahedron stood on its base: four half-size copies of
+; itself, each of four smaller ones, glowing at dusk.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'sierpinski)
+(scale 2)
+(camera 3.2 1.7 2.0)
+(lookat 0 0.45 0)
+(fov 55)
+(namedpalette 'sunset 0)
+(text "The Pyramid")

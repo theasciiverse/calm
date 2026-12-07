@@ -1,0 +1,13 @@
+; The Labyrinth
+;
+; Inside the barely twisted kaleidoscope, a maze of chambers and doors,
+; every one leading to more.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'kaleidoscope)
+(twist 8)
+(camera 0.3 0.2 1.0)
+(lookat 0 0 0)
+(fov 70)
+(namedpalette 'gold 0)
+(text "The Labyrinth")

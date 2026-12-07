@@ -1,0 +1,13 @@
+; The Long Tunnel
+;
+; Down the square tunnel through the middle of the sponge, its walls
+; full of windows into smaller tunnels, and those full of smaller ones
+; still.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'menger)
+(camera 0 0 1.25)
+(lookat 0 0 0)
+(fov 70)
+(namedpalette 'ember 0)
+(text "The Long Tunnel")

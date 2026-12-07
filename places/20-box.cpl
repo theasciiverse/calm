@@ -1,0 +1,13 @@
+; The Box
+;
+; Tom Lowe's Mandelbox of scale minus one and a half: a cube whose
+; faces fold in on themselves, sea glass and surf.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'mandelbox)
+(scale -1.5)
+(camera 4.2 3.3 5.6)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'ocean 0)
+(text "The Box")

@@ -1,0 +1,13 @@
+; The Overgrown Box
+;
+; The Mandelbox of scale minus two, its faces gone to moss and fern, as
+; if it had been left in a forest for a thousand years.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'mandelbox)
+(scale -2)
+(camera 3 2.5 4)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'forest 0)
+(text "The Overgrown Box")

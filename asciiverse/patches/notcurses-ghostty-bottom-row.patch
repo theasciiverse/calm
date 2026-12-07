@@ -1,0 +1,16 @@
+diff --git a/src/lib/termdesc.c b/src/lib/termdesc.c
+index b5a072d..b9ba667 100644
+--- a/src/lib/termdesc.c
++++ b/src/lib/termdesc.c
+@@ -1531,6 +1531,11 @@ int interrogate_terminfo(tinfo* ti, FILE* out, unsigned utf8,
+     }
+     if(kitty_graphics){
+       setup_kitty_bitmaps(ti, ti->ttyfd, NCPIXEL_KITTY_STATIC);
++      // ghostty honours C=1 (don't move the cursor), so its images can
++      // reach the bottom row without scrolling
++      if(ti->qterm == TERMINAL_GHOSTTY){
++        ti->sixel_maxy_pristine = 0;
++      }
+     }
+   }
+   return 0;

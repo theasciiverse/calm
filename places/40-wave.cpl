@@ -1,0 +1,13 @@
+; The Julia Wave
+;
+; A quaternion Julia set curling over like a breaking wave, cut through
+; the fourth dimension at w = 0.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'julia)
+(julia -0.2 0.6 0.2 0.2)
+(camera 0 0.5 2.6)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'nebula 0)
+(text "The Julia Wave")

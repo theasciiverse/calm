@@ -1,0 +1,14 @@
+; The Bulb Reef
+;
+; Down among the bulbs on the Mandelbulb's flank, close enough to see
+; that every bump is a little bulb of its own, sea anemones in sunset
+; light.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'mandelbulb)
+(power 8)
+(camera 0.55 0.32 0.95)
+(lookat 0.2 0.05 0.5)
+(fov 70)
+(namedpalette 'sunset 0)
+(text "The Bulb Reef")

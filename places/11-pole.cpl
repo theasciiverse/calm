@@ -1,0 +1,13 @@
+; The North Pole
+;
+; Straight down on the Mandelbulb's pole, where eightfold rings ripple
+; out from a star at the middle, rose and violet.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'mandelbulb)
+(power 8)
+(camera 0 1.6 0.01)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'nebula 0)
+(text "The North Pole")

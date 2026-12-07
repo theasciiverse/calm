@@ -1,0 +1,13 @@
+; From Below
+;
+; The tetrahedron's base from underneath: the Sierpinski triangle, with
+; the light of its hollows above it.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'sierpinski)
+(scale 2)
+(camera 0 -2.6 0.01)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'ice 0)
+(text "From Below")

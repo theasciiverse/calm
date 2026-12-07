@@ -1,0 +1,13 @@
+; Coral Moon
+;
+; Twist the kaleidoscope further and the cube rounds into a moon of
+; coral.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'kaleidoscope)
+(twist 45)
+(camera 2.4 1.4 2.4)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'forest 0)
+(text "Coral Moon")

@@ -1,0 +1,13 @@
+; The Sponge
+;
+; Karl Menger's sponge: a cube with the middle of every face and the
+; core taken out, and the same again in each of the twenty cubes that
+; are left, for ever.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'menger)
+(camera 2.3 1.55 2.9)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'gold 0)
+(text "The Sponge")

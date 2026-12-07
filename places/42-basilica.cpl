@@ -1,0 +1,13 @@
+; The Basilica
+;
+; The San Marco Julia set, c = -0.75, spun about its axis into a stack
+; of domes and spires.
+;
+; One of Calm's Places (the Places menu), and a stop on the tour.
+(fractal 'julia)
+(julia -0.75 0.11 0 0)
+(camera 0 1.8 1.6)
+(lookat 0 0 0)
+(fov 55)
+(namedpalette 'ocean 0)
+(text "The Basilica")
