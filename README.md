@@ -48,8 +48,9 @@ help, `w` for the tour, `n` for the next renderer, `q` to quit.
 - **Ctrl** with a left drag turns the fractal in your hands: you orbit
   round the middle of what you see. **o** (View, Orbit) makes every left
   drag orbit.
-- **f** lights your lantern for the deep caves, where the sun does not
-  reach; a saved place remembers it.
+- **f** switches on your torch for the deep caves, where the sun does
+  not reach: a cone of light where you look, with shadows; a saved place
+  remembers it.
 - **Left** and **Right** turn (with Shift, slide); **Page Up** and
   **Page Down** rise and sink; **Home** and **End** look up and down;
   **Shift** with **W A S D** flies as in a game; **Space** stops.
