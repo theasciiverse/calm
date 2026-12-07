@@ -41,9 +41,10 @@ the left and right arrow keys; <tt>Home</tt> and <tt>End</tt> tilt your
 head up and down.
 <p>
 <emph>Turn the fractal in your hands</emph> by dragging with the left
-button while you hold <tt>Ctrl</tt>: you orbit round whatever is straight
-ahead, at the same distance, as if you held it up to the light and turned
-it. Where nothing is ahead, you orbit the middle of the fractal. View,
+button while you hold <tt>Ctrl</tt>: you orbit round the middle of what
+you see, its centre of mass, as if you held it up to the light and turned
+it. Seen whole, a fractal turns round its own middle; close in, round the
+part of it in front of you. View,
 Orbit (<tt>o</tt>) makes every left drag orbit, for terminals that keep
 Ctrl with the mouse for themselves.
 <p>
@@ -256,7 +257,7 @@ and off, and sets how fine the detail is.
 <dt>Left mouse button, dragged
 <dd>look round
 <dt>Ctrl with the left mouse button, dragged
-<dd>orbit round what is straight ahead
+<dd>orbit round the middle of what you see
 <dt>o
 <dd>orbit mode: every left drag orbits
 <dt>Right mouse button, dragged

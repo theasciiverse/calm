@@ -46,7 +46,7 @@ help, `w` for the tour, `n` for the next renderer, `q` to quit.
   slide. **Wheel**, **Up** and **Down** push you forward and back, and
   you glide on and slow down by yourself.
 - **Ctrl** with a left drag turns the fractal in your hands: you orbit
-  round whatever is straight ahead. **o** (View, Orbit) makes every left
+  round the middle of what you see. **o** (View, Orbit) makes every left
   drag orbit.
 - **Left** and **Right** turn (with Shift, slide); **Page Up** and
   **Page Down** rise and sink; **Home** and **End** look up and down;

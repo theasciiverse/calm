@@ -1433,7 +1433,7 @@ static int c_menubar (const menuitem * it)
 static void m_orbit (const menuitem * it, dialogparam * p)
 {
     orbitmode = !orbitmode;
-    uih_message (NULL, orbitmode ? "Orbit: dragging turns round what you look at" : "Orbit off: dragging looks round");
+    uih_message (NULL, orbitmode ? "Orbit: dragging turns the fractal round the middle of what you see" : "Orbit off: dragging looks round");
 }
 
 static int c_orbit (const menuitem * it)
@@ -1690,60 +1690,149 @@ mouse_at (const ncinput * ni)
     }
 }
 
-/* what the camera looks at: the surface straight ahead, or the middle of
-   the fractal when there is none in reach */
+/* the centre of mass of the fractal in view: points through the volume
+   the picture looks into, weighted by the volume each stands for (it grows
+   with the square of the distance), averaged where they are inside the
+   fractal. From outside its bounding sphere each ray is sampled right
+   through it, back included, so a fractal seen whole turns round its own
+   middle; from inside, to three times the distance of the surfaces in
+   front, so you turn round the part you are in. The fractal's own middle
+   when nothing is found */
+#define PIVOT_COLS 24
+#define PIVOT_ROWS 14
+#define PIVOT_DEPTH 40
 static void
 find_pivot (double out[3])
 {
-    double f[3], r[3], u[3], p[3], t = 0, far, d;
-    int i, k;
+    double f[3], r[3], u[3], tany, tanx, bound, cc, far = 0, sum[3] = { 0, 0, 0 }, wsum = 0;
+    double rays[PIVOT_ROWS * PIVOT_COLS][3];
+    int gx, gy, i, k, n = 0, hits = 0, inside;
     scene_basis (&cur, f, r, u);
-    far = 4 * scene_bound (&cur) + sqrt (cur.pos[0] * cur.pos[0] + cur.pos[1] * cur.pos[1] + cur.pos[2] * cur.pos[2]);
-    out[0] = out[1] = out[2] = 0;
-    for (k = 0; k < 400 && t < far; k++) {
-        for (i = 0; i < 3; i++)
-            p[i] = cur.pos[i] + f[i] * t;
-        d = render_distance (&cur, p);
-        if (d < 1e-4 * (t > 1e-3 ? t : 1e-3)) {
-            if (t > 0)
-                for (i = 0; i < 3; i++)
-                    out[i] = p[i];
-            return;
+    tany = tan (cur.fov * M_PI / 360);
+    tanx = tany * (imgh ? (double) imgw * aspect / imgh : 16.0 / 9);
+    bound = scene_bound (&cur);
+    cc = cur.pos[0] * cur.pos[0] + cur.pos[1] * cur.pos[1] + cur.pos[2] * cur.pos[2];
+    inside = cc < bound * bound;
+    for (gy = 0; gy < PIVOT_ROWS; gy++)
+        for (gx = 0; gx < PIVOT_COLS; gx++, n++) {
+            double *rd = rays[n], len = 0;
+            double uu = (2 * (gx + 0.5) / PIVOT_COLS - 1) * tanx;
+            double vv = (1 - 2 * (gy + 0.5) / PIVOT_ROWS) * tany;
+            for (i = 0; i < 3; i++) {
+                rd[i] = f[i] + r[i] * uu + u[i] * vv;
+                len += rd[i] * rd[i];
+            }
+            len = sqrt (len);
+            for (i = 0; i < 3; i++)
+                rd[i] /= len;
+            if (inside) {
+                /* how far the surface in front is */
+                double p[3], t = 0, d;
+                for (k = 0; k < 200 && t < 2 * bound; k++) {
+                    for (i = 0; i < 3; i++)
+                        p[i] = cur.pos[i] + rd[i] * t;
+                    d = render_distance (&cur, p);
+                    if (d < 1e-3 * (t > 1e-3 ? t : 1e-3)) {
+                        far += t;
+                        hits++;
+                        break;
+                    }
+                    t += d;
+                }
+            }
         }
-        t += d;
+    far = inside ? (hits ? 3 * far / hits : bound) : 0;
+    for (n = 0; n < PIVOT_ROWS * PIVOT_COLS; n++) {
+        double *rd = rays[n], t0, t1, dt;
+        if (inside)
+            t0 = 0, t1 = far;
+        else {
+            /* the chord of the bounding sphere */
+            double bb = cur.pos[0] * rd[0] + cur.pos[1] * rd[1] + cur.pos[2] * rd[2];
+            double disc = bb * bb - (cc - bound * bound);
+            if (disc <= 0)
+                continue;
+            disc = sqrt (disc);
+            t0 = -bb - disc, t1 = -bb + disc;
+            if (t1 <= 0)
+                continue;
+            if (t0 < 0)
+                t0 = 0;
+        }
+        dt = (t1 - t0) / PIVOT_DEPTH;
+        for (k = 0; k < PIVOT_DEPTH; k++) {
+            double p[3], t = t0 + (k + 0.5) * dt;
+            for (i = 0; i < 3; i++)
+                p[i] = cur.pos[i] + rd[i] * t;
+            if (render_distance (&cur, p) < 0.5 * dt) {
+                for (i = 0; i < 3; i++)
+                    sum[i] += p[i] * t * t;
+                wsum += t * t;
+            }
+        }
     }
+    for (i = 0; i < 3; i++)
+        out[i] = wsum > 0 ? sum[i] / wsum : 0;
 }
 
-/* orbit the camera round pivot: across the picture turns it round, up and
-   down tips it over, at the same distance, still looking the same way at
-   the pivot */
+/* turn v by angle a round the unit axis k (Rodrigues) */
+static void
+turn (double v[3], const double k[3], double a)
+{
+    double c = cos (a), s = sin (a), kv = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], x[3];
+    x[0] = k[1] * v[2] - k[2] * v[1];
+    x[1] = k[2] * v[0] - k[0] * v[2];
+    x[2] = k[0] * v[1] - k[1] * v[0];
+    for (int i = 0; i < 3; i++)
+        v[i] = v[i] * c + x[i] * s + k[i] * kv * (1 - c);
+}
+
+/* orbit the camera round pivot: across the picture turns round the
+   upright through the pivot, up and down tips over it; the camera and the
+   way it looks turn together, as one, so the pivot stays where it is in
+   the picture */
 static void
 orbit (int dx, int dy)
 {
-    double v[3], rad, az, el, k = 3.0 / imgh, daz, del, nel;
+    static const double up[3] = { 0, 1, 0 };
+    double v[3], f[3], r[3], u[3], k[3], np[3], rad, el, nel, kl, step = 3.0 / imgh;
     int i;
     for (i = 0; i < 3; i++)
         v[i] = cur.pos[i] - pivot[i];
     rad = sqrt (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
     if (rad < 1e-12)
         return;
-    az = atan2 (v[0], v[2]);
-    el = asin (v[1] / rad);
+    scene_basis (&cur, f, r, u);
     /* the picture follows the pointer, as if the fractal were held */
-    daz = -dx * k * aspect;
-    nel = el + dy * k;
+    turn (v, up, -dx * step * aspect);
+    turn (f, up, -dx * step * aspect);
+    el = asin (v[1] / rad);
+    nel = el + dy * step;
     if (nel > 1.5)
         nel = 1.5;
     if (nel < -1.5)
         nel = -1.5;
-    del = nel - el;
-    az += daz;
-    el = nel;
-    cur.pos[0] = pivot[0] + rad * cos (el) * sin (az);
-    cur.pos[1] = pivot[1] + rad * sin (el);
-    cur.pos[2] = pivot[2] + rad * cos (el) * cos (az);
-    cur.yaw += daz;
-    cur.pitch -= del;
+    /* tip over round the level axis across v */
+    k[0] = v[1] * up[2] - v[2] * up[1];
+    k[1] = v[2] * up[0] - v[0] * up[2];
+    k[2] = v[0] * up[1] - v[1] * up[0];
+    kl = sqrt (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]);
+    if (kl > 1e-12) {
+        for (i = 0; i < 3; i++)
+            k[i] /= kl;
+        turn (v, k, nel - el);
+        turn (f, k, nel - el);
+    }
+    for (i = 0; i < 3; i++)
+        np[i] = pivot[i] + v[i];
+    /* never into the fractal: a step that would end inside it is not
+       taken */
+    if (render_distance (&cur, np) < 1e-3 * rad)
+        return;
+    for (i = 0; i < 3; i++)
+        cur.pos[i] = np[i];
+    cur.yaw = atan2 (-f[0], -f[2]);
+    cur.pitch = asin (f[1] < -1 ? -1 : f[1] > 1 ? 1 : f[1]);
     if (cur.pitch > 1.55)
         cur.pitch = 1.55;
     if (cur.pitch < -1.55)
@@ -1783,7 +1872,7 @@ mouse_event (uint32_t id, const ncinput * ni)
             buttons |= b;
             dragx = mousex, dragy = mousey;
             /* Ctrl with the left button, or the left button in orbit
-               mode, orbits round what is straight ahead */
+               mode, orbits round the middle of what is seen */
             orbiting = b == 1 && (orbitmode || (ni->modifiers & NCKEY_MOD_CTRL));
             if (orbiting)
                 find_pivot (pivot);
