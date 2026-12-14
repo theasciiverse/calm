@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The menu registry: the items of every menu, found by menu and position,
  * by short name or by key, in the manner of XaoS's src/util/xmenu.c.

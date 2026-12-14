@@ -1,4 +1,4 @@
-# Calm
+# CalM
 
 Fly into a fractal. Not across a flat picture of one, as in its sister
 [XaoS](https://github.com/theasciiverse/xaos-terminal), but in among it: the Mandelbulb hangs in the dark
@@ -7,10 +7,14 @@ bulbs it turns out to be covered in smaller bulbs, and those in smaller
 ones, for as long as you care to keep going. Slip through a window of the
 Menger sponge and there are windows in its walls, and windows in theirs.
 Inside the Mandelbox, halls of round lanterns open onto more halls. XaoS
-is chaos in the plane; Calm is the same wonder, with depth, light and
+is chaos in the plane; CalM is the same wonder, with depth, light and
 quiet.
 
-Calm draws in your terminal, in full colour, through Notcurses: in the
+Its name is written like its sister's, a capital at each end, and the M
+is for the three it was made for: the Mandelbulb, the Mandelbox and the
+Menger sponge.
+
+CalM draws in your terminal, in full colour, through Notcurses: in the
 terminal's own pixels where it has Kitty or Sixel graphics, and in
 coloured blocks, braille dots or plain characters where it does not.
 Every picture is ray marched as you fly, lit by a low warm sun and a
@@ -66,7 +70,7 @@ help, `w` for the tour, `n` for the next renderer, `q` to quit.
 The Places menu holds twenty-one spots worth the trip, from The Heart of
 the Bulb and The Long Tunnel to The Hall of Lanterns, Douady's Rabbit
 inflated into a sculpture and the inside of the Sierpinski pyramid, each
-in colours chosen for it. Choose one and Calm glides there round the
+in colours chosen for it. Choose one and CalM glides there round the
 fractal, or fades across when the way is blocked. **w** starts the tour,
 which visits them all in turn until you press a key, and leaves you
 there to explore.
@@ -101,9 +105,9 @@ calm -places                  # the places
 calm -bench                   # time the renderer
 ```
 
-Inside tmux or GNU screen Calm keeps to character cells unless you ask
+Inside tmux or GNU screen CalM keeps to character cells unless you ask
 for pixels. Started from the folder it is installed in, as av starts it,
-Calm saves pictures in your home folder instead, so nothing is lost when
+CalM saves pictures in your home folder instead, so nothing is lost when
 it is uninstalled.
 
 ## Building
@@ -116,12 +120,12 @@ sh asciiverse/stage.sh                                                     # the
 ```
 
 The places (`places/*.cpl`) and the help (`help/calm.hlp`) are compiled
-into the binary. How Calm is put together, what came from XaoS, how fast
+into the binary. How CalM is put together, what came from XaoS, how fast
 it is and how a GPU could join in are in PATCHES.md.
 
 ## Credits
 
-Calm is by Asciiverse. Its menus, dialogs, file picker and help viewer
+CalM is by Asciiverse. Its menus, dialogs, file picker and help viewer
 are those of the Asciiverse XaoS's Notcurses driver, its help format and
 markup (xshl) are XaoS's, and its palettes are XaoS's named palettes;
 XaoS is by Jan Hubicka, Thomas Marsh and the XaoS contributors. Viridis

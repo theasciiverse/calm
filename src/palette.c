@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The named palettes, the same nine as XaoS's (src/filter/palette.c in
  * the Asciiverse XaoS), so the sisters share their colours. Each is a

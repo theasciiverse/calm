@@ -1,11 +1,11 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The explorer: the picture through Notcurses, flying, the menus, places
  * and the tour.
  *
  * The terminal side is XaoS's Notcurses driver (src/ui/ui-drv/nc/ui_nc.c
- * in the Asciiverse XaoS), cut down to what Calm needs: the picture on a
+ * in the Asciiverse XaoS), cut down to what CalM needs: the picture on a
  * plane in whichever blitter View, Renderer picks (Kitty or Sixel pixels,
  * octants, sextants, quadrants, half blocks, braille or ASCII), text over
  * it on a plane of its own, drawn on the picture darkened so it reads
@@ -915,7 +915,7 @@ tour_step (double dt)
                 break;
             }
             if (tclock >= tlen) {
-                /* the tour goes on through the places that came with Calm */
+                /* the tour goes on through the places that came with CalM */
                 fly_to ((tplace + 1) % (nbuiltinplaces ? nbuiltinplaces : nplaces));
             }
             break;
@@ -1194,7 +1194,7 @@ open_place (const char *path)
     char *text = readfile (path), name[96];
     struct scene s;
     if (!text || !place_parse (text, &s, name, sizeof (name))) {
-        uih_message (NULL, text ? "That is not a Calm place" : "Could not read that file");
+        uih_message (NULL, text ? "That is not a CalM place" : "Could not read that file");
         free (text);
         return;
     }
@@ -1556,7 +1556,7 @@ static const menuitem items[] = {
     {"helpmenu", NULL, "Keys", "helpkeys", MENU_NOPARAM, 0, F (m_help), 0, "keys"},
 };
 
-/* View, Renderer and Places are made when Calm starts */
+/* View, Renderer and Places are made when CalM starts */
 static menuitem rendereritems[NBLITTERS + 2];
 static char rendershort[NBLITTERS][16];
 

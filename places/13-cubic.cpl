@@ -4,7 +4,7 @@
 ; formula takes before the higher powers smooth it into a sphere of
 ; bulbs.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'mandelbulb)
 (power 3)
 (camera 2.0 0.9 2.0)

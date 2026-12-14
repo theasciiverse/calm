@@ -3,7 +3,7 @@
 ; The heart of the sponge, where its three great tunnels meet, in ice
 ; blue.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'menger)
 (camera 0.05 0.03 0.25)
 (lookat 1 0.1 -0.6)

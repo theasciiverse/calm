@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The command line: start the explorer (tui.c), or render a place to a
  * PNG without a terminal, or time the renderer.
@@ -37,7 +37,7 @@ struct quality quality_moving = { 90, 1.5f, 0, 0, 1, 1 };
 struct quality quality_still = { 260, 0.75f, 1, 5, 1, 1 };
 
 /* Started in the folder it is installed in (av starts titles there),
-   Calm moves to your home folder, so the pictures you save are not lost
+   CalM moves to your home folder, so the pictures you save are not lost
    when it is uninstalled. XaoS does the same. */
 static void
 leave_install_folder (void)
@@ -76,7 +76,7 @@ static void
 usage (FILE *f)
 {
     fprintf (f,
-             "Calm %s, a real-time 3D fractal explorer for the terminal\n"
+             "CalM %s, a real-time 3D fractal explorer for the terminal\n"
              "\n"
              "  calm                      fly through the Mandelbulb\n"
              "  calm -fractal NAME        start in another: mandelbulb, mandelbox, menger,\n"
@@ -258,7 +258,7 @@ main (int argc, char **argv)
             usage (stdout);
             return 0;
         } else if (!strcmp (a, "-version")) {
-            printf ("Calm %s\n", CALM_VERSION);
+            printf ("CalM %s\n", CALM_VERSION);
             return 0;
         } else {
             fprintf (stderr, "calm: %s: unknown option; calm -help lists them\n", argv[i]);

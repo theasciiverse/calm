@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The explorer in the terminal (tui.c).
  *

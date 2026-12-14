@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds Calm as ./calm (./calm.exe on Windows), the recipe of XaoS's
-# asciiverse/build.sh cut down to what Calm needs. Everything is built from
+# Builds CalM as ./calm (./calm.exe on Windows), the recipe of XaoS's
+# asciiverse/build.sh cut down to what CalM needs. Everything is built from
 # source into av-build/ and linked in statically, so one script serves
 # every target:
 #   - zlib, for PNG images and notcurses' Kitty graphics
@@ -8,7 +8,7 @@
 #     screen and others), so it starts even where no terminfo is installed
 #   - libunistring and notcurses-core, compiled from its sources with
 #     asciiverse/include/notcurses/ in place of its CMake (no multimedia)
-# Calm's own sources need nothing else: its help and its places are
+# CalM's own sources need nothing else: its help and its places are
 # compiled into the binary (src/help.inc and src/places.inc, made here).
 #
 #   docker run --rm -v "$PWD":/src -w /src alpine:3.22 sh asciiverse/build.sh

@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The menus, dialogs, file picker and help, drawn on a notcurses plane
  * above the picture (gui.c, lifted from XaoS's nc_gui.c).
@@ -41,7 +41,7 @@ void ncgui_setbar (int on);
 int ncgui_modal (void);
 /* the menu bar or anything else is on screen */
 int ncgui_visible (void);
-/* key and mouse events; 1 when taken, so Calm does not see them */
+/* key and mouse events; 1 when taken, so CalM does not see them */
 int ncgui_key (uint32_t id, const ncinput * ni);
 int ncgui_mouse (int kind, int button, int col, int row);
 /* milliseconds until the next timer (hover delays), or -1 */

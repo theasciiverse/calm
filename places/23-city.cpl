@@ -3,7 +3,7 @@
 ; The Mandelbox of scale two and a half seen from its rim: towers,
 ; bridges and rooftops of a city nobody built, in magma light.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'mandelbox)
 (scale 2.5)
 (camera 4 3 5)

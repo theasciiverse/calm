@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * Menus and dialogs, described the way XaoS describes them (its
  * src/include/xmenu.h, cut down): items in named menus, each a command,
@@ -16,7 +16,7 @@
 #define MENU_H
 
 typedef double number_t;
-struct uih_context;             /* XaoS's; Calm has none, it stays NULL */
+struct uih_context;             /* XaoS's; CalM has none, it stays NULL */
 
 typedef union
 {

@@ -1,9 +1,9 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The menus, dialogs, file picker and help: XaoS's, from the Notcurses
  * driver of the Asciiverse XaoS (src/ui/ui-drv/nc/nc_gui.c), so the
- * sisters look and work alike. Changed for Calm: the menus come from
+ * sisters look and work alike. Changed for CalM: the menus come from
  * menu.c instead of XaoS's xmenu, the help from the compiled-in text, and
  * help links to places (*.cpl) fly there.
  *
@@ -2401,7 +2401,7 @@ help_follow (const char *link)
     snprintf (l, sizeof (l), "%s", link);
     n = strlen (l);
     if (n > 4 && !strcmp (l + n - 4, ".cpl")) {
-        /* a place: Calm flies there */
+        /* a place: CalM flies there */
         help_close ();
         if (dg.open)
             dialog_cancel ();
@@ -2472,7 +2472,7 @@ draw_help (void)
         hp.top = top;
     }
     help_clamp ();
-    box (hp.y, hp.x, hp.h, hp.w, "Calm help");
+    box (hp.y, hp.x, hp.h, hp.w, "CalM help");
     for (i = 0; hp.lines[i].y >= 0; i++) {
         struct xshl_item *it;
         int row = hp.lines[i].y - hp.top;
@@ -2701,7 +2701,7 @@ help_mouse (int kind, int col, int row)
     return 1;
 }
 
-/* ---- what Calm calls to open things ------------------------------------ */
+/* ---- what CalM calls to open things ------------------------------------ */
 
 void
 ncgui_menu (const char *name)

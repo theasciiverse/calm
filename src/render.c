@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The renderer: one ray per pixel (and more, jittered, for anti-aliasing),
  * marched along the fractal's distance estimate, then lit by a warm key

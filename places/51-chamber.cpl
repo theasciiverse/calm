@@ -3,7 +3,7 @@
 ; Within the tetrahedron, looking up through gaps that open into ever
 ; smaller gaps, gold all the way up.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'sierpinski)
 (scale 2)
 (camera 0.15 0.05 0.35)

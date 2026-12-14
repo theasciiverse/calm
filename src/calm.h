@@ -1,7 +1,7 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
- * What the parts of Calm share: the scene (which fractal, where the camera
+ * What the parts of CalM share: the scene (which fractal, where the camera
  * is, how it is coloured), the renderer's jobs, the palettes and places.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <stdatomic.h>
 
-#define CALM_VERSION "0.1.6"
+#define CALM_VERSION "0.1.7"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846

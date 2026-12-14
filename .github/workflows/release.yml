@@ -1,4 +1,4 @@
-# Builds Calm, the real-time 3D fractal explorer, for the Asciiverse
+# Builds CalM, the real-time 3D fractal explorer, for the Asciiverse
 # catalog and as system packages.
 #
 # For av: one archive per target, named calm-<target>.tar.gz (Linux,
@@ -180,6 +180,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Calm $TAG" \
-                 --notes "Calm ${TAG%%-av.*}, a real-time 3D fractal explorer for the terminal and the sister of XaoS, built for the Asciiverse catalog for Linux, macOS and Windows, with .deb, .rpm and Arch packages. See README.md and PATCHES.md."
+            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "CalM $TAG" \
+                 --notes "CalM ${TAG%%-av.*}, a real-time 3D fractal explorer for the terminal and the sister of XaoS, built for the Asciiverse catalog for Linux, macOS and Windows, with .deb, .rpm and Arch packages. See README.md and PATCHES.md."
           gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber

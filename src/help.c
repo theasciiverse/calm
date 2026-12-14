@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The help: help/calm.hlp, compiled in as helptext (src/help.inc, made by
  * asciiverse/build.sh), in XaoS's format: pages start with a line

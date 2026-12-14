@@ -5,7 +5,7 @@ written frame. Keeps the header. Usage: cast-cap-fps.py in.cast out.cast [fps]
 
 From demos/tarts, plus REP (CSI n b, repeat the last character), which pyte
 lacks and ncurses uses for xterm-256color: XaoS's runs of one character
-come out as REP, so without it rows had gaps. Calm's copy jumps the cursor
+come out as REP, so without it rows had gaps. CalM's copy jumps the cursor
 only where the next changed cell does not follow on, and sets only the
 colours that change: the same frames in about a quarter fewer bytes."""
 import json, sys

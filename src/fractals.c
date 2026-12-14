@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * The fractals, each as a distance estimate: from any point, a distance
  * the surface is at least as far as. The ray marcher (render.c) steps

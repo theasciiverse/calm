@@ -4,7 +4,7 @@
 ; that every bump is a little bulb of its own, sea anemones in sunset
 ; light.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'mandelbulb)
 (power 8)
 (camera 0.55 0.32 0.95)

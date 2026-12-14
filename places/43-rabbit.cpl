@@ -4,7 +4,7 @@
 ; quaternion Julia set: the rabbit's ears turned into great curling
 ; horns of gold.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'julia)
 (julia -0.123 0.745 0 0)
 (camera 0.4 1.0 2.2)

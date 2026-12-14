@@ -4,7 +4,7 @@
 ; full of windows into smaller tunnels, and those full of smaller ones
 ; still.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'menger)
 (camera 0 0 1.25)
 (lookat 0 0 0)

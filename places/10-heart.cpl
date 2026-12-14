@@ -3,7 +3,7 @@
 ; The Mandelbulb of power eight from a little above its equator: bulbs
 ; on bulbs, each crowned with its own smaller ones, glowing like coals.
 ;
-; One of Calm's Places (the Places menu), and a stop on the tour.
+; One of CalM's Places (the Places menu), and a stop on the tour.
 (fractal 'mandelbulb)
 (power 8)
 (camera 1.55 0.85 1.75)

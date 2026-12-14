@@ -1,12 +1,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %main
-<head>Calm</head>
+<head>CalM</head>
 <center>
 Fractals you can fly into, in your terminal.
 </center>
 
-XaoS, Calm's older sister, dives into fractals on a flat plane: chaos in
-two dimensions. Calm takes the same idea into space. Its fractals are
+XaoS, CalM's older sister, dives into fractals on a flat plane: chaos in
+two dimensions. CalM takes the same idea into space. Its fractals are
 solid things with caves and towers and coastlines, lit by a low warm
 sun, and you fly among them: drag to look round, turn the wheel to glide
 forward, and keep going. However close you come, there is more.
@@ -73,7 +73,7 @@ faster or slower.
 <emph>Undo</emph> with <tt>u</tt> takes you back to where you were before
 each flight, each fractal or palette change, each place.
 <p>
-While you move, Calm draws a quick, rough picture as often as it can.
+While you move, CalM draws a quick, rough picture as often as it can.
 Stop, and it draws again, finer each time: full resolution, then shadows
 and the soft darkening of corners, then more samples within every pixel
 until the edges are smooth. Wait a moment at anything you like.
@@ -149,7 +149,7 @@ faces, and do the same to each of the twenty that are left, for ever.
 <p>
 Its volume shrinks to nothing and its surface grows without end. Menger
 showed that every curve there is can be found somewhere inside it. In
-Calm it is a building with no end of corridors: fly into a window and
+CalM it is a building with no end of corridors: fly into a window and
 there are windows in its walls, and windows in theirs.
 <p>
 Visit <a 30-sponge.cpl>The Sponge</a>, <a 31-tunnel.cpl>The Long
@@ -161,12 +161,12 @@ Tunnel</a> or <a 32-crossroads.cpl>The Crossroads</a>.
 Quaternions are numbers with four parts, one real and three imaginary,
 found by William Rowan Hamilton in 1843. They can be squared, so the
 Julia set's formula, z squared plus c, works for them too, and its set
-is a shape in four dimensions. Calm shows the slice of it where the
+is a shape in four dimensions. CalM shows the slice of it where the
 fourth part is zero.
 <p>
 Alan Norton drew the first ones in 1982. In 1989 John Hart, Daniel
 Sandin and Louis Kauffman ray traced them with a distance estimate, the
-way of finding the surface that Calm uses for every fractal here. Change
+way of finding the surface that CalM uses for every fractal here. Change
 c with <tt>]</tt> and <tt>[</tt> and the shape flows like hot glass.
 <p>
 Visit <a 40-wave.cpl>The Julia Wave</a>, <a 41-ribbons.cpl>Magma
@@ -181,7 +181,7 @@ tetrahedra half its size, corner to corner, with an empty octahedron
 between them, and each of those is four more. Seen from below, its base
 is the Sierpinski triangle itself.
 <p>
-Calm draws it the way Knighty taught: as a <a kaleidoscope>kaleidoscopic
+CalM draws it the way Knighty taught: as a <a kaleidoscope>kaleidoscopic
 IFS</a>, folding space onto one corner of the tetrahedron and blowing it
 up, over and over. <tt>]</tt> and <tt>[</tt> change how much bigger each
 step is than the next; at two it is Sierpinski's.
@@ -197,7 +197,7 @@ the kaleidoscopic IFS. Like a kaleidoscope, it folds space across mirror
 planes, here the planes of a cube's symmetry, then scales it up and
 moves it, again and again. Without a twist it is the Menger sponge.
 <p>
-Calm's turns space a little before and after each fold. A few degrees
+CalM's turns space a little before and after each fold. A few degrees
 of twist and the sponge frosts over into crystal; more, and it rounds
 into coral. <tt>]</tt> and <tt>[</tt> turn the twist.
 <p>
@@ -208,7 +208,7 @@ or <a 62-labyrinth.cpl>The Labyrinth</a>.
 %places
 <head>Places and the tour</head>
 The Places menu holds twenty-one spots, each with its own palette. Choose
-one and Calm flies you there: it glides round the fractal when the way is
+one and CalM flies you there: it glides round the fractal when the way is
 clear, and fades across when it is not, or when the place is in another
 fractal.
 <p>
@@ -235,7 +235,7 @@ terminal; File, Save image does the same for wherever you are.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %look
 <head>How the pictures are made</head>
-There are no triangles anywhere in Calm. For each fractal there is a
+There are no triangles anywhere in CalM. For each fractal there is a
 formula that, from any point in space, says how far the surface is at
 least. A ray from your eye steps forward by that much, again and again,
 until it is close enough to call it a hit: <emph>ray marching</emph>, or

@@ -1,6 +1,6 @@
-# How Calm is made
+# How CalM is made
 
-Calm is new code by Asciiverse, written in 2026 as the sister of the
+CalM is new code by Asciiverse, written in 2026 as the sister of the
 Asciiverse [XaoS](https://github.com/theasciiverse/xaos-terminal), the
 terminal-only continuation of XaoS 3.7. It is not a fork of anything:
 there is no upstream. What it takes from XaoS, it takes so the two
@@ -13,10 +13,10 @@ From the Asciiverse XaoS, branch `asciiverse`, as of v3.7-av.13:
 
 - `src/gui.c`: the menus, dialogs, file picker and help viewer of XaoS's
   Notcurses driver (`src/ui/ui-drv/nc/nc_gui.c`), the same look, keys and
-  mouse handling. Changed: the menus come from Calm's own registry
+  mouse handling. Changed: the menus come from CalM's own registry
   (`src/menu.c`) instead of XaoS's xmenu; the help text is compiled in;
   numbers in dialogs are plain doubles; links to `*.cpl` in the help fly
-  to that place; the help's title says Calm, and `h` closes it as it
+  to that place; the help's title says CalM, and `h` closes it as it
   opens it. The entry points are `ncgui_help`, `ncgui_dialog`,
   `ncgui_menu` and `ncgui_refresh` instead of XaoS's driver table.
   One addition: an Open dialog whose pattern names a folder
@@ -32,7 +32,7 @@ From the Asciiverse XaoS, branch `asciiverse`, as of v3.7-av.13:
   and View, Renderer with Next renderer on `n`, best-blitter detection
   (pixels outside tmux and screen, then octants, sextants, quadrants, half
   blocks), the darkened backdrop behind text, and the message and title
-  lines. Flying, the passes and the tour are Calm's own.
+  lines. Flying, the passes and the tour are CalM's own.
 - `src/palette.c`: XaoS's nine named palettes (Ember, Ice, Nebula,
   Ocean, Gold, Forest, Sunset, Magma, Viridis) and their Catmull-Rom
   interpolation, so the sisters share their colours. `g` steps through
@@ -147,7 +147,7 @@ reference any GPU version would be tested against. What one would take:
   an integrated one, then a software GPU (Mesa's lavapipe on Linux, WARP
   on Windows), and only then the CPU kernel. A software adapter compiles
   the shader to SIMD across all cores with LLVM, so even without a GPU it
-  may beat this C kernel; that has to be measured on Calm's kernel, not
+  may beat this C kernel; that has to be measured on CalM's kernel, not
   assumed.
 - **Testing without a GPU**: with lavapipe, pinned through
   `VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json`, the GPU path

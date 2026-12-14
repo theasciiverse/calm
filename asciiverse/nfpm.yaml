@@ -1,4 +1,4 @@
-# System packages (.deb, .rpm, Arch) for Calm, built by nfpm from the same
+# System packages (.deb, .rpm, Arch) for CalM, built by nfpm from the same
 # static Linux build as the av archive. The release workflow sets VERSION,
 # RELEASE (our packaging release) and ARCH (amd64 or arm64).
 #

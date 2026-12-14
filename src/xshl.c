@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * xshl, XaoS's simple hypertext language: the markup of the help text,
  * laid out into lines of a given width. From XaoS 3.7 (src/util/xshl.c),

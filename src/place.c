@@ -1,5 +1,5 @@
 /*
- *     Calm, a real-time 3D fractal explorer for the terminal
+ *     CalM, a real-time 3D fractal explorer for the terminal
  *
  * Places: a spot in a fractal, saved as a small file of commands in the
  * manner of XaoS's position files, one command per line in parentheses,
@@ -224,8 +224,8 @@ place_write (const char *path, const struct scene *s, const char *name)
     const char *q;
     if (!f)
         return 0;
-    fprintf (f, "; %s\n;\n; A place in Calm, saved by Calm %s. Open it with File, Open place,\n", name && *name ? name : "A place", CALM_VERSION);
-    fprintf (f, "; or start Calm with it: calm -place %s\n", path);
+    fprintf (f, "; %s\n;\n; A place in CalM, saved by CalM %s. Open it with File, Open place,\n", name && *name ? name : "A place", CALM_VERSION);
+    fprintf (f, "; or start CalM with it: calm -place %s\n", path);
     fprintf (f, "(fractal '%s)\n", fractals[s->fractal].key);
     switch (s->fractal) {
         case F_BULB:
